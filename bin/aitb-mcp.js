@@ -20,7 +20,7 @@ function readToken() {
 function baseUrl() {
   if (process.env.AITB_URL) return process.env.AITB_URL.replace(/\/+$/, '');
   const host = process.env.AITB_HOST === '0.0.0.0' ? '127.0.0.1' : process.env.AITB_HOST || '127.0.0.1';
-  return `http://${host}:${process.env.AITB_PORT || '8787'}`;
+  return `http://${host}:${process.env.AITB_PORT || '8790'}`;
 }
 
 function call(method, apiPath, body) {

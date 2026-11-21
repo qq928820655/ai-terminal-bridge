@@ -38,12 +38,12 @@ npm start
 启动后输出：
 
 ```
-ai-terminal-bridge listening on http://127.0.0.1:8787
+ai-terminal-bridge listening on http://127.0.0.1:8790
 token: aitb_xxxx****xxxx  (full token in /root/.ai-terminal-bridge/token)
-web ui: http://127.0.0.1:8787/?token=<token>
+web ui: http://127.0.0.1:8790/?token=<token>
 ```
 
-浏览器打开 `http://127.0.0.1:8787/?token=<token>`，左侧新建终端即可。
+浏览器打开 `http://127.0.0.1:8790/?token=<token>`，左侧新建终端即可。
 
 ## 配置
 
@@ -52,7 +52,7 @@ web ui: http://127.0.0.1:8787/?token=<token>
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `AITB_HOST` | `127.0.0.1` | 监听地址，对外服务用 `0.0.0.0` |
-| `AITB_PORT` | `8787` | 端口 |
+| `AITB_PORT` | `8790` | 端口 |
 | `AITB_TOKEN` | 自动生成 | 固定 bootstrap 令牌，权限恒为 admin，不可通过 API 吊销 |
 | `AITB_TOKENS_FILE` | `~/.ai-terminal-bridge/tokens.json` | 托管令牌持久化位置 |
 | `AITB_SHELL` | `/bin/bash` | 默认 shell |
@@ -129,7 +129,7 @@ Web 面板左侧「令牌管理」可直接创建静态/临时令牌，创建后
 ### 健康检查
 
 ```bash
-curl http://127.0.0.1:8787/api/health
+curl http://127.0.0.1:8790/api/health
 ```
 
 ### 一次性执行（推荐给 AI）
@@ -137,7 +137,7 @@ curl http://127.0.0.1:8787/api/health
 在新 PTY 里跑命令，进程退出即返回，自动剥离前端回显与 ANSI：
 
 ```bash
-curl -s -X POST http://127.0.0.1:8787/api/exec \
+curl -s -X POST http://127.0.0.1:8790/api/exec \
   -H "Authorization: Bearer $TOKEN" \
   -H 'content-type: application/json' \
   -d '{"command":"ls -la /workspace","timeoutMs":10000}'
@@ -158,43 +158,43 @@ curl -s -X POST http://127.0.0.1:8787/api/exec \
 
 ```bash
 # 新建持久会话
-curl -s -X POST http://127.0.0.1:8787/api/sessions \
+curl -s -X POST http://127.0.0.1:8790/api/sessions \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"cwd":"/tmp","name":"build"}'
 
 # 列表 / 详情 / 删除
-curl -s http://127.0.0.1:8787/api/sessions -H "Authorization: Bearer $TOKEN"
-curl -s "http://127.0.0.1:8787/api/sessions/<id>?offset=0" -H "Authorization: Bearer $TOKEN"
-curl -s -X DELETE http://127.0.0.1:8787/api/sessions/<id> -H "Authorization: Bearer $TOKEN"
+curl -s http://127.0.0.1:8790/api/sessions -H "Authorization: Bearer $TOKEN"
+curl -s "http://127.0.0.1:8790/api/sessions/<id>?offset=0" -H "Authorization: Bearer $TOKEN"
+curl -s -X DELETE http://127.0.0.1:8790/api/sessions/<id> -H "Authorization: Bearer $TOKEN"
 ```
 
 ### 会话内执行与原始输入
 
 ```bash
 # 在已有交互 shell 里执行，返回增量输出
-curl -s -X POST http://127.0.0.1:8787/api/sessions/<id>/exec \
+curl -s -X POST http://127.0.0.1:8790/api/sessions/<id>/exec \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"command":"git status","timeoutMs":8000}'
 
 # 直接写 PTY 字节（适合给交互程序发按键）
-curl -s -X POST http://127.0.0.1:8787/api/sessions/<id>/input \
+curl -s -X POST http://127.0.0.1:8790/api/sessions/<id>/input \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"data":"y\n"}'
 
 # 调整窗口大小
-curl -s -X POST http://127.0.0.1:8787/api/sessions/<id>/resize \
+curl -s -X POST http://127.0.0.1:8790/api/sessions/<id>/resize \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"cols":160,"rows":48}'
 
 # 结束 shell 进程
-curl -s -X POST http://127.0.0.1:8787/api/sessions/<id>/kill \
+curl -s -X POST http://127.0.0.1:8790/api/sessions/<id>/kill \
   -H "Authorization: Bearer $TOKEN"
 ```
 
 ## WebSocket
 
 ```
-ws://127.0.0.1:8787/ws?token=<token>[&session=<id>&offset=<n>&cwd=<dir>]
+ws://127.0.0.1:8790/ws?token=<token>[&session=<id>&offset=<n>&cwd=<dir>]
 ```
 
 不带 `session` 时自动新建会话。
@@ -222,7 +222,7 @@ ws://127.0.0.1:8787/ws?token=<token>[&session=<id>&offset=<n>&cwd=<dir>]
 通过 `npm link` 或 `node bin/aitb.js` 使用：
 
 ```bash
-export AITB_URL=http://127.0.0.1:8787
+export AITB_URL=http://127.0.0.1:8790
 export AITB_TOKEN=$(cat ~/.ai-terminal-bridge/token)
 
 node bin/aitb.js health
@@ -257,7 +257,7 @@ node bin/aitb.js token ls
       "command": ["node", "/workspace/ai-terminal-bridge/bin/aitb-mcp.js"],
       "enabled": true,
       "environment": {
-        "AITB_URL": "http://127.0.0.1:8787",
+        "AITB_URL": "http://127.0.0.1:8790",
         "AITB_TOKEN": "<token>"
       }
     }
@@ -274,7 +274,7 @@ Claude Desktop 的 `claude_desktop_config.json`：
       "command": "node",
       "args": ["/workspace/ai-terminal-bridge/bin/aitb-mcp.js"],
       "env": {
-        "AITB_URL": "http://127.0.0.1:8787",
+        "AITB_URL": "http://127.0.0.1:8790",
         "AITB_TOKEN": "<token>"
       }
     }

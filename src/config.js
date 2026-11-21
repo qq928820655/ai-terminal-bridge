@@ -81,7 +81,7 @@ function load(envFile = path.join(__dirname, '..', '.env')) {
   const execJobTtlMs = int(process.env.AITB_EXEC_TTL_MS, 10 * 60 * 1000);
   return {
     host: process.env.AITB_HOST || '127.0.0.1',
-    port: int(process.env.AITB_PORT, 8787),
+    port: int(process.env.AITB_PORT, 8790),
     token: resolveToken(),
     tokensFile,
     accountsFile,

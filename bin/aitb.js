@@ -20,7 +20,7 @@ function readToken() {
 function baseUrl() {
   if (process.env.AITB_URL) return process.env.AITB_URL.replace(/\/+$/, '');
   const host = process.env.AITB_HOST === '0.0.0.0' ? '127.0.0.1' : process.env.AITB_HOST || '127.0.0.1';
-  const port = process.env.AITB_PORT || '8787';
+  const port = process.env.AITB_PORT || '8790';
   return `http://${host}:${port}`;
 }
 
@@ -112,7 +112,7 @@ usage:
   aitb token verify [--token TOKEN]
 
 env:
-  AITB_URL    base url, default http://127.0.0.1:8787
+  AITB_URL    base url, default http://127.0.0.1:8790
   AITB_TOKEN  token, default read from ~/.ai-terminal-bridge/token
 `;
 

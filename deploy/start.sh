@@ -16,7 +16,7 @@ fi
 
 export AITB_TOKEN
 export AITB_HOST="${AITB_HOST:-127.0.0.1}"
-export AITB_PORT="${AITB_PORT:-8787}"
+export AITB_PORT="${AITB_PORT:-8790}"
 
 echo "ai-terminal-bridge starting on http://$AITB_HOST:$AITB_PORT"
 echo "token file: $TOKEN_FILE"

@@ -10,7 +10,7 @@ Restart=always
 RestartSec=3
 Environment=NODE_ENV=production
 Environment=AITB_HOST=0.0.0.0
-Environment=AITB_PORT=8787
+Environment=AITB_PORT=8790
 Environment=AITB_TOKEN=__REPLACE_WITH_TOKEN__
 NoNewPrivileges=no
 LimitNOFILE=65535
