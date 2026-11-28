@@ -6,13 +6,13 @@
 
 | 环境 | 地址 |
 |---|---|
-| 预览（公网） | `https://8790-35521e1ac3aed563.monkeycode-ai.live` |
+| 预览（公网） | `https://8790-26edb91bd8c00bbc.monkeycode-ai.live` |
 | 本机 | `http://localhost:8790` |
 
 下文示例统一用预览地址，`$BASE` 即：
 
 ```bash
-BASE="https://8790-35521e1ac3aed563.monkeycode-ai.live"
+BASE="https://8790-26edb91bd8c00bbc.monkeycode-ai.live"
 ```
 
 ## 2. 认证
@@ -324,7 +324,7 @@ curl -s -X PUT "$BASE/api/files?path=/tmp/big.bin&offset=1048576" -H "Authorizat
 ## 6. WebSocket 终端
 
 ```
-wss://8790-35521e1ac3aed563.monkeycode-ai.live/ws?token=<token>&session=<id可选>&offset=<n可选>
+wss://8790-26edb91bd8c00bbc.monkeycode-ai.live/ws?token=<token>&session=<id可选>&offset=<n可选>
 ```
 
 - 不带 `session` 参数时自动创建新会话
@@ -349,7 +349,7 @@ Web 界面已内置 25 秒心跳和断线自动重连（1.5s 后重连当前会�
 ## 7. 快速上手示例
 
 ```bash
-BASE="https://8790-35521e1ac3aed563.monkeycode-ai.live"
+BASE="https://8790-26edb91bd8c00bbc.monkeycode-ai.live"
 T="qq928820655"
 
 # 健康检查

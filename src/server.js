@@ -718,7 +718,16 @@ async function handleApi(req, res, url) {
 
   if (pathname === '/api/docs') {
     try {
-      const md = fs.readFileSync(path.join(ROOT, 'docs', 'API.md'), 'utf8');
+      let md = fs.readFileSync(path.join(ROOT, 'docs', 'API.md'), 'utf8');
+      // 文档里的预览地址跟着当前访问域名走：换环境 / 换预览域名不用改文件。
+      const proto = String(req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+      if (host) {
+        const base = `${proto}://${host}`;
+        const ws = `${proto === 'https' ? 'wss' : 'ws'}://${host}`;
+        md = md.replace(/https:\/\/8790-[0-9a-f]+\.monkeycode-ai\.live/g, base)
+               .replace(/wss:\/\/8790-[0-9a-f]+\.monkeycode-ai\.live/g, ws);
+      }
       return sendJson(res, 200, { markdown: md }, corsHeaders(req));
     } catch {
       return sendJson(res, 404, { error: 'docs not found' }, corsHeaders(req));
